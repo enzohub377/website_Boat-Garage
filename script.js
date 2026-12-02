@@ -99,12 +99,45 @@ function render() {
   }
 }
 
-  particles({
-    selector: 'servicesParticles',
-    speed: 2,
-    opacity: 0.8,
-    links: true,
-    linksWidth: 140,
-    color: "#ffffff",
-    linksColor: "#00d8ff",
+(async () => {
+
+  await loadSlim(tsParticles);
+
+  await tsParticles.load({
+    id: 'servicesParticles',
+    options: {
+      fullScreen: {
+        enable: false,
+      },
+      background: {
+        color: {
+          value: 'transparent',
+        },
+      },
+      particles: {
+        number: {
+          value: 60,
+          density: {
+            enable: true,
+          },
+        },
+        color: {
+          value: ['#ffffff', '#7b97b0'],
+        },
+        size: {
+          value: { min: 2, max: 2.5 },
+        },
+        move: {
+          enable: true,
+          speed: 3,
+        },
+        links: {
+          enable: true,
+          distance: 250,
+          color: '#0b3458',
+          opacity: 1,
+        },
+      },
+    },
   });
+})();

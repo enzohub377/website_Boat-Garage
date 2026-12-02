@@ -414,6 +414,14 @@ main {
   overflow: hidden;
 }
 
+#servicesParticles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
 .cards-services {
   position: relative;
   z-index: 1;
@@ -426,8 +434,8 @@ main {
 }
 
 .service {
-  background: rgba(13, 17, 23, 0.55);
-  backdrop-filter: blur(12px);
+  background: transparent;
+  backdrop-filter: blur(7.5px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(123, 151, 176, 0.25);
   border-radius: 16px;
