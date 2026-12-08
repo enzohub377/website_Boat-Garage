@@ -100,7 +100,6 @@ function render() {
 }
 
 (async () => {
-
   await loadSlim(tsParticles);
 
   await tsParticles.load({
@@ -114,30 +113,173 @@ function render() {
           value: 'transparent',
         },
       },
+      fpsLimit: 60,
       particles: {
         number: {
-          value: 60,
+          value: 48,
           density: {
             enable: true,
           },
         },
         color: {
-          value: ['#ffffff', '#7b97b0'],
+          value: ['#e7e8e9', '#7b97b0', '#425464'],
+        },
+        opacity: {
+          value: { min: 0.2, max: 0.55 },
         },
         size: {
-          value: { min: 2, max: 2.5 },
+          value: { min: 1.5, max: 2.8 },
         },
         move: {
           enable: true,
-          speed: 3,
+          speed: 0.9,
+          direction: 'none',
+          outModes: {
+            default: 'bounce',
+          },
         },
         links: {
           enable: true,
-          distance: 250,
-          color: '#0b3458',
-          opacity: 1,
+          distance: 190,
+          color: '#425464',
+          opacity: 0.35,
+          width: 1,
         },
       },
+      interactivity: {
+        detectsOn: 'window',
+        events: {
+          onHover: {
+            enable: true,
+            mode: 'grab',
+          },
+        },
+        modes: {
+          grab: {
+            distance: 180,
+            links: {
+              opacity: 0.65,
+            },
+          },
+        },
+      },
+      detectRetina: true,
     },
   });
 })();
+
+const prefersReducedMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)',
+).matches;
+
+if (!prefersReducedMotion) {
+  gsap.from('.services-header > *', {
+    opacity: 0,
+    y: 24,
+    duration: 0.7,
+    stagger: 0.12,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '#services',
+      start: 'top 78%',
+      once: true,
+    },
+  });
+
+  gsap.from('.service', {
+    opacity: 0,
+    y: 32,
+    duration: 0.7,
+    stagger: 0.12,
+    ease: 'power2.out',
+    clearProps: 'transform',
+    scrollTrigger: {
+      trigger: '.cards-services',
+      start: 'top 80%',
+      once: true,
+    },
+  });
+
+  gsap.from('.services-banner', {
+    opacity: 0,
+    y: 24,
+    duration: 0.7,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '.services-banner',
+      start: 'top 88%',
+      once: true,
+    },
+  });
+}
+
+document.querySelectorAll('.service').forEach((card) => {
+  card.addEventListener('mousemove', (event) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`);
+  });
+});
+
+const serviceModal = document.getElementById('serviceModal');
+const serviceSelect = document.getElementById('modalServiceSelect');
+const serviceForm = document.getElementById('serviceRequestForm');
+const serviceSuccess = document.getElementById('serviceModalSuccess');
+const serviceSuccessMessage = document.getElementById('serviceSuccessMessage');
+const closeServiceModalBtn = document.getElementById('closeServiceModal');
+const cancelServiceModalBtn = document.getElementById('cancelServiceModal');
+const doneServiceModalBtn = document.getElementById('doneServiceModal');
+
+function openServiceModal(serviceName) {
+  if (!serviceModal) return;
+  serviceForm.reset();
+  serviceForm.hidden = false;
+  serviceSuccess.hidden = true;
+
+  if (serviceName && serviceSelect) {
+    const matchingOption = Array.from(serviceSelect.options).find(
+      (option) => option.value === serviceName,
+    );
+    if (matchingOption) {
+      serviceSelect.value = serviceName;
+    }
+  }
+
+  serviceModal.showModal();
+}
+
+function closeServiceModal() {
+  if (serviceModal?.open) {
+    serviceModal.close();
+  }
+}
+
+document.querySelectorAll('.service-cta, .services-banner-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.service');
+    const selectedService = btn.dataset.service || card?.dataset.service;
+    openServiceModal(selectedService);
+  });
+});
+
+closeServiceModalBtn?.addEventListener('click', closeServiceModal);
+cancelServiceModalBtn?.addEventListener('click', closeServiceModal);
+doneServiceModalBtn?.addEventListener('click', closeServiceModal);
+
+serviceModal?.addEventListener('click', (event) => {
+  if (event.target === serviceModal) {
+    closeServiceModal();
+  }
+});
+
+serviceForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = new FormData(serviceForm);
+  const clientName = data.get('name');
+  const vessel = data.get('vessel');
+  const chosenService = data.get('service');
+
+  serviceSuccessMessage.textContent = `${clientName}, recebemos seu pedido para "${chosenService}" (${vessel}). Nossa equipe técnica entrará em contato em breve.`;
+  serviceForm.hidden = true;
+  serviceSuccess.hidden = false;
+});

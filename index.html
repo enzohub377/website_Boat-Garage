@@ -11,7 +11,7 @@
     <title>Boat Garage | Sea and Vehicles</title>
   </head>
   <body>
-    <header>
+    <header class="header-webpage">
       <a href="#hero" class="home-link">
         <svg
           class="logo"
@@ -70,12 +70,12 @@
           </p>
         </div>
         <div class="view-vehicles">
-          <button class="view-XO-Cruiser">Visualizar XO Cruiser</button>
-          <button>Principais Veículos</button>
+          <a href="#XOCruiser">Visualizar XO Cruiser</a>
+          <a>Principais Veículos</a>
         </div>
       </section>
 
-      <section class="scroll-animation">
+      <section id="XOCruiser" class="scroll-animation">
         <canvas id="boatAnimation"></canvas>
 
         <div class="scroll-cards">
@@ -117,50 +117,327 @@
         </div>
       </section>
 
-      <section id="services">
-        <div id="servicesParticles"></div>
+      <section id="services" aria-labelledby="services-heading">
+        <div id="servicesParticles" aria-hidden="true"></div>
 
-        <div class="cards-services">
-          <div class="service">
-            <i class="fa-solid fa-bolt"></i>
-            <h2>Revisão &amp; Performance de Motorização</h2>
-            <p>
-              Diagnóstico eletrônico, manutenção preventiva, troca de
-              fluidos/filtros e regulagem de sistemas de propulsão para manter
-              potência, resposta imediata e confiabilidade em alto-mar.
+        <div class="services-container">
+          <header class="services-header">
+            <h2 id="services-heading" class="title-section">
+              Principais Serviços
+            </h2>
+            <p class="section-subtitle">
+              Cuidado técnico especializado para manter sua embarcação com
+              máxima performance, proteção marítima e conforto absoluto em cada
+              travessia.
             </p>
+          </header>
+
+          <div class="cards-services">
+            <article
+              class="service"
+              data-service="Revisão &amp; Performance de Motorização"
+            >
+              <div class="service-top">
+                <div class="service-icon" aria-hidden="true">
+                  <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div class="service-meta">
+                  <span class="service-tag">Motorização</span>
+                </div>
+              </div>
+              <h3>Revisão &amp; Performance de Motorização</h3>
+              <p>
+                Diagnóstico eletrônico, manutenção preventiva, troca de
+                fluidos/filtros e regulagem de sistemas de propulsão para manter
+                potência, resposta imediata e confiabilidade em alto-mar.
+              </p>
+              <ul class="service-highlights">
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Scanner e telemetria de propulsão
+                </li>
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Troca de óleos, filtros e anodos
+                </li>
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Ajuste fino de hélices e consumo
+                </li>
+              </ul>
+              <div class="service-footer">
+                <button type="button" class="service-cta">
+                  Agendar serviço
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="service"
+              data-service="Proteção &amp; Estética de Casco e Fibra"
+            >
+              <div class="service-top">
+                <div class="service-icon" aria-hidden="true">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="service-meta">
+                  <span class="service-tag">Casco &amp; Fibra</span>
+                </div>
+              </div>
+              <h3>Proteção &amp; Estética de Casco e Fibra</h3>
+              <p>
+                Polimento técnico, vitrificação marítima, reparos em
+                fibra/gelcoat e tratamento contra maresia e incrustações,
+                preservando o brilho e o desempenho hidrodinâmico.
+              </p>
+              <ul class="service-highlights">
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Vitrificação cerâmica anti-UV e salinidade
+                </li>
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Restauração de gelcoat e fibra
+                </li>
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Tratamento de fundo e linha d'água
+                </li>
+              </ul>
+              <div class="service-footer">
+                <button type="button" class="service-cta">
+                  Agendar serviço
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="service"
+              data-service="Detalhamento &amp; Cuidados com a Cabine"
+            >
+              <div class="service-top">
+                <div class="service-icon" aria-hidden="true">
+                  <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <div class="service-meta">
+                  <span class="service-tag">Cabine &amp; Conforto</span>
+                </div>
+              </div>
+              <h3>Detalhamento &amp; Cuidados com a Cabine</h3>
+              <p>
+                Higienização, hidratação de estofados náuticos, cuidado com
+                madeiras/superfícies e revisão de componentes internos para
+                manter o conforto acústico e visual a bordo.
+              </p>
+              <ul class="service-highlights">
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Proteção de couros, tecidos e teca
+                </li>
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Higienização contra umidade e mofo
+                </li>
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Revisão de acabamentos e climatização
+                </li>
+              </ul>
+              <div class="service-footer">
+                <button type="button" class="service-cta">
+                  Agendar serviço
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+
+            <article
+              class="service"
+              data-service="Vistoria Pré-Navegação &amp; Concierge Náutico"
+            >
+              <div class="service-top">
+                <div class="service-icon" aria-hidden="true">
+                  <i class="fa-solid fa-anchor-circle-check"></i>
+                </div>
+                <div class="service-meta">
+                  <span class="service-tag">Prontidão</span>
+                </div>
+              </div>
+              <h3>Vistoria Pré-Navegação &amp; Concierge Náutico</h3>
+              <p>
+                Checagem de segurança, baterias, iluminação, bombas de porão e
+                prontidão geral antes da saída, além de apoio logístico para
+                programar manutenções e viagens.
+              </p>
+              <ul class="service-highlights">
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Checklist elétrico, bombas e salvatagem
+                </li>
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Teste de baterias e sistemas de navegação
+                </li>
+                <li>
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  Gestão programada de saídas e docagem
+                </li>
+              </ul>
+              <div class="service-footer">
+                <button type="button" class="service-cta">
+                  Agendar serviço
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
           </div>
 
-          <div class="service">
-            <i class="fa-solid fa-shield-halved"></i>
-            <h2>Proteção &amp; Estética de Casco e Fibra</h2>
-            <p>
-              Polimento técnico, vitrificação marítima, reparos em fibra/gelcoat
-              e tratamento contra maresia e incrustações, preservando o brilho e
-              o desempenho hidrodinâmico.
-            </p>
-          </div>
-
-          <div class="service">
-            <i class="fa-solid fa-hand-holding-heart"></i>
-            <h2>Detalhamento &amp; Cuidados com a Cabine</h2>
-            <p>
-              Higienização, hidratação de estofados náuticos, cuidado com
-              madeiras/superfícies e revisão de componentes internos para manter
-              o conforto acústico e visual a bordo.
-            </p>
-          </div>
-
-          <div class="service">
-            <i class="fa-solid fa-anchor-circle-check"></i>
-            <h2>Vistoria Pré-Navegação &amp; Concierge Náutico</h2>
-            <p>
-              Checagem de segurança, baterias, iluminação, bombas de porão e
-              prontidão geral antes da saída, além de apoio logístico para
-              programar manutenções e viagens.
-            </p>
+          <div class="services-banner">
+            <div class="services-banner-text">
+              <span class="services-banner-kicker">Atendimento Sob Medida</span>
+              <h3>Precisa de um plano completo para sua embarcação?</h3>
+              <p>
+                Monte um pacote personalizado de revisão, estética e concierge
+                náutico diretamente com nossa equipe técnica.
+              </p>
+            </div>
+            <div class="services-banner-btn">
+              <button
+                type="button"
+                class="service-banner contact"
+                data-service="Contato Boat Garage"
+              >
+                Contate-nos
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="service-banner budget"
+                data-service="Plano Personalizado Boat Garage"
+              >
+                Solicitar orçamento
+                <i class="fa-solid fa-anchor" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
         </div>
+
+        <dialog
+          id="serviceModal"
+          class="service-modal"
+          aria-labelledby="modalServiceTitle"
+        >
+          <div class="service-modal-content">
+            <div class="service-modal-header">
+              <div>
+                <span class="service-modal-eyebrow">Boat Garage Concierge</span>
+                <h3 id="modalServiceTitle">Solicitar Atendimento</h3>
+              </div>
+              <button
+                type="button"
+                id="closeServiceModal"
+                class="service-modal-close"
+                aria-label="Fechar janela"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <form id="serviceRequestForm" class="service-modal-form">
+              <label class="modal-field">
+                <span>Serviço selecionado</span>
+                <select id="modalServiceSelect" name="service" required>
+                  <option value="Revisão & Performance de Motorização">
+                    Revisão &amp; Performance de Motorização
+                  </option>
+                  <option value="Proteção & Estética de Casco e Fibra">
+                    Proteção &amp; Estética de Casco e Fibra
+                  </option>
+                  <option value="Detalhamento & Cuidados com a Cabine">
+                    Detalhamento &amp; Cuidados com a Cabine
+                  </option>
+                  <option value="Vistoria Pré-Navegação & Concierge Náutico">
+                    Vistoria Pré-Navegação &amp; Concierge Náutico
+                  </option>
+                  <option value="Plano Personalizado Boat Garage">
+                    Plano Personalizado Boat Garage
+                  </option>
+                </select>
+              </label>
+
+              <div class="modal-field-row">
+                <label class="modal-field">
+                  <span>Seu nome</span>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Ex: Comandante Lucas"
+                    required
+                  />
+                </label>
+                <label class="modal-field">
+                  <span>Embarcação / Modelo</span>
+                  <input
+                    type="text"
+                    name="vessel"
+                    placeholder="Ex: XO Cruiser 38"
+                    required
+                  />
+                </label>
+              </div>
+
+              <label class="modal-field">
+                <span>WhatsApp ou E-mail para retorno</span>
+                <input
+                  type="text"
+                  name="contact"
+                  placeholder="(11) 99999-9999 ou email@dominio.com"
+                  required
+                />
+              </label>
+
+              <label class="modal-field">
+                <span>Observações (opcional)</span>
+                <textarea
+                  name="notes"
+                  rows="3"
+                  placeholder="Marina atual, data desejada ou detalhes técnicos..."
+                ></textarea>
+              </label>
+
+              <div class="service-modal-actions">
+                <button
+                  type="button"
+                  id="cancelServiceModal"
+                  class="modal-btn-secondary"
+                >
+                  Cancelar
+                </button>
+                <button type="submit" class="modal-btn-primary">
+                  Confirmar solicitação
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                </button>
+              </div>
+            </form>
+
+            <div id="serviceModalSuccess" class="service-modal-success" hidden>
+              <div class="success-icon" aria-hidden="true">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <h4>Solicitação registrada</h4>
+              <p id="serviceSuccessMessage"></p>
+              <button
+                type="button"
+                id="doneServiceModal"
+                class="modal-btn-primary"
+              >
+                Concluir
+              </button>
+            </div>
+          </div>
+        </dialog>
       </section>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3/tsparticles.slim.bundle.min.js"></script>
