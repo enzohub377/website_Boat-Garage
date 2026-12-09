@@ -487,11 +487,24 @@ main {
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 72px;
+  width: 100%;
   height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), transparent);
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent) 10%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  transition: background-position 0.45s ease;
 }
+
+.title-section:hover::after {
+  background-position: 0% 0;
+}
+
 
 .section-subtitle {
   font-size: 15.5px;
@@ -721,12 +734,8 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background: linear-gradient(
-    120deg,
-    rgba(66, 84, 100, 0.28),
-    rgba(12, 16, 22, 0.88)
-  );
-  backdrop-filter: blur(14px);
+  background: transparent;
+  backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(123, 151, 176, 0.28);
 }
@@ -782,6 +791,7 @@ main {
 .service-banner.contact {
   border: none;
   background: rgba(123, 151, 176, 0.35);
+  text-decoration: none;
 }
 
 .service-banner:hover {
@@ -940,7 +950,7 @@ main {
 }
 
 .modal-btn-primary {
-  background: var(--secondary);
+  background: black;
   border: 1px solid var(--accent);
   color: var(--text);
 }

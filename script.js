@@ -254,13 +254,15 @@ function closeServiceModal() {
   }
 }
 
-document.querySelectorAll('.service-cta, .services-banner-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const card = btn.closest('.service');
-    const selectedService = btn.dataset.service || card?.dataset.service;
-    openServiceModal(selectedService);
+document
+  .querySelectorAll('.service-cta, .service-banner:not(.contact)')
+  .forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.service');
+      const selectedService = btn.dataset.service || card?.dataset.service;
+      openServiceModal(selectedService);
+    });
   });
-});
 
 closeServiceModalBtn?.addEventListener('click', closeServiceModal);
 cancelServiceModalBtn?.addEventListener('click', closeServiceModal);
