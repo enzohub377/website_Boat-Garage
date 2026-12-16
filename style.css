@@ -505,7 +505,6 @@ main {
   background-position: 0% 0;
 }
 
-
 .section-subtitle {
   font-size: 15.5px;
   line-height: 1.7;
@@ -778,7 +777,6 @@ main {
   padding: 12px 22px;
   border-radius: 12px;
   border: 1px solid var(--accent);
-  background: black;
   color: var(--text);
   font-family: 'Fira Code', monospace;
   font-size: 14px;
@@ -790,8 +788,12 @@ main {
 
 .service-banner.contact {
   border: none;
-  background: rgba(123, 151, 176, 0.35);
+  background-color: rgba(54, 65, 74, 0.779);
   text-decoration: none;
+}
+
+.service-banner.budget {
+  background-color: black;
 }
 
 .service-banner:hover {
@@ -808,11 +810,47 @@ main {
   background: rgba(11, 15, 20, 0.96);
   color: var(--text);
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+
+.service-modal[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .service-modal[open] {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
 }
 
 .service-modal::backdrop {
+  background: rgba(4, 6, 8, 0);
+  backdrop-filter: blur(0px);
+  transition:
+    background 0.3s ease,
+    backdrop-filter 0.3s ease,
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+
+.service-modal[open]::backdrop {
   background: rgba(4, 6, 8, 0.72);
   backdrop-filter: blur(8px);
+}
+
+@starting-style {
+  .service-modal[open]::backdrop {
+    background: rgba(4, 6, 8, 0);
+    backdrop-filter: blur(0px);
+  }
 }
 
 .service-modal-content {
