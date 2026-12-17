@@ -173,17 +173,19 @@ const prefersReducedMotion = window.matchMedia(
 ).matches;
 
 if (!prefersReducedMotion) {
-  gsap.from('.services-header > *', {
-    opacity: 0,
-    y: 24,
-    duration: 0.7,
-    stagger: 0.12,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '#services',
-      start: 'top 78%',
-      once: true,
-    },
+  gsap.utils.toArray('.section-header').forEach((header) => {
+    gsap.from(header.children, {
+      opacity: 0,
+      y: 24,
+      duration: 0.7,
+      stagger: 0.12,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: header.closest('section') || header,
+        start: 'top 78%',
+        once: true,
+      },
+    });
   });
 
   gsap.from('.service', {

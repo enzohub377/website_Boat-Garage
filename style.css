@@ -413,7 +413,8 @@ main {
   color: var(--primary);
 }
 
-#services {
+#services,
+#vehicles {
   position: relative;
   scroll-margin-top: 100px;
   padding: 120px 24px 110px;
@@ -463,7 +464,7 @@ main {
   margin: 0 auto;
 }
 
-.services-header {
+.section-header {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1036,6 +1037,63 @@ main {
   max-width: 420px;
 }
 
+.animation-vehicles {
+  background-color: rgba(0, 0, 0, 0.449);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 20px;
+  border-radius: 15px;
+  box-shadow:
+    rgba(84, 118, 195, 0.16) 0px 3px 6px,
+    rgba(43, 46, 56, 0.144) 0px 3px 6px;
+}
+
+.animation-vehicles video {
+  border-radius: 15px;
+  width: 700px;
+}
+
+.vehicles-description {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  & p {
+    margin-top: 25px;
+    font-size: 20px;
+    text-align: justify;
+    width: 50%;
+    margin-bottom: 20px;
+  }
+
+  & a {
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 18px;
+    background: transparent;
+    backdrop-filter: blur(3px);
+    border: 2px solid rgba(66, 84, 100, 0.353);
+    border-radius: 10px;
+    padding: 10px;
+    transition:
+      transform 0.5s ease,
+      box-shadow 0.5s ease,
+      border 0.2s ease;
+  }
+
+  & a:hover {
+    border: 2px solid transparent;
+    transform: translate(0, -3px);
+    box-shadow:
+      rgba(79, 109, 209, 0.184) 0px 14px 28px,
+      rgba(68, 99, 187, 0.096) 0px 10px 10px;
+  }
+}
+
 @media (max-width: 960px) {
   .cards-services {
     grid-template-columns: 1fr;
@@ -1048,7 +1106,8 @@ main {
 }
 
 @media (max-width: 600px) {
-  #services {
+  #services,
+  #vehicles {
     padding: 84px 16px 76px;
   }
 
